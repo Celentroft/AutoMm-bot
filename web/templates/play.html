@@ -1,0 +1,31 @@
+<section class="play" id="try" aria-labelledby="try-title">
+  <div class="told">
+    <h2 id="try-title">Play a deal</h2>
+    <p>The card is the real one, with the real coins and prices. You trade with mina, and nobody pays anything.</p>
+  </div>
+  <div class="window discord">
+    <p class="channel"><span aria-hidden="true">#</span> <span class="room">middleman</span></p>
+    <div class="post">
+      <img src="{{ static('assets/logo.png') }}" width="40" height="40" alt="">
+      <div>
+        <p class="author"><b>AutoMm</b> <span class="app">APP</span></p>
+        <div class="slot" tabindex="-1" role="group" aria-label="Card of the bot">{{ card }}</div>
+        <div class="ping"></div>
+        <div class="secret" role="status" hidden><div></div><p>Only you can see this. <button type="button">Dismiss</button></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="now">
+    <p class="hint" aria-live="polite"><noscript>This part needs JavaScript.</noscript></p>
+    <p class="actions"><button type="button" class="button small next" hidden></button><button type="button" class="link again" hidden>Start again</button></p>
+  </div>
+  <dialog class="discord" aria-labelledby="ask-title">
+    <form>
+      <h3 id="ask-title"></h3>
+      <p class="about"></p>
+      <div class="fields"></div>
+      <div class="wrong" role="alert" hidden></div>
+      <p class="row"><button type="button" class="b b2 no">Cancel</button><button class="b b1">Submit</button></p>
+    </form>
+  </dialog>
+</section>

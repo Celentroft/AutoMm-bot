@@ -1,0 +1,17 @@
+[project]
+name = "automm-bot"
+version = "2.0.0"
+description = "Automatic MiddleMan bot for Discord: it holds the crypto until the item is delivered."
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["UP006", "UP035", "UP037", "UP041", "UP045", "B904"]    # Dict, List and Optional are the style of this project
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

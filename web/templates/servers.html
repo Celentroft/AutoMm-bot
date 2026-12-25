@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My servers, AutoMm{% endblock %}
+{% block main %}
+<section class="panel">
+  <h1>My servers</h1>
+  <p class="lead">The servers that you manage on Discord, {{ me.name }}.</p>
+  {% if cards %}
+  <ul class="servers">
+    {% for s in cards %}
+    <li>
+      {% if s.icon %}<img src="https://cdn.discordapp.com/icons/{{ s.id }}/{{ s.icon }}.png?size=96" width="48" height="48" alt="" loading="lazy">{% else %}<span class="initial" aria-hidden="true">{{ s.name[:1]|upper }}</span>{% endif %}
+      <div><h2>{{ s.name }}</h2><p{{ ' class="ok"'|safe if s.ready }}>{{ "Ready" if s.ready else "Not finished: pick where the tickets go" if s.here else "The bot is not there" }}</p></div>
+      {% if s.here %}<a class="button small{{ ' quiet' if s.ready }}" href="/servers/{{ s.id }}">Settings</a>{% else %}<a class="button small quiet" href="/invite?server={{ s.id }}">Add the bot</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">You don't manage any server. Ask an admin for the <strong>Manage Server</strong> right, or create your own server on Discord.</p>
+  {% endif %}
+  <p class="hint">A server is missing? <a href="/login">Read the list again</a>.</p>
+</section>
+{% endblock %}

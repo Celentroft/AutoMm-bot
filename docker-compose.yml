@@ -1,0 +1,32 @@
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./data:/bot/data      # keys, deals and backups
+      - ./config.json:/bot/config.json:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 30s
+    logging: *logs
+
+  # The https:// part of the website. Only started when the setup got an address (COMPOSE_PROFILES in .env)
+  caddy:
+    image: caddy:2-alpine
+    profiles: [site]
+    restart: unless-stopped
+    depends_on: [bot]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      SITE_URL: ${SITE_URL:-}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    logging: *logs
+
+volumes:
+  caddy:

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ guild.name }}, AutoMm{% endblock %}
+{% macro choose(name, label, hint, items, current, nothing, sign="") %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <select id="{{ name }}" name="{{ name }}" aria-describedby="{{ name }}-hint">
+    <option value="">{{ nothing }}</option>
+    {% for i in items %}<option value="{{ i.id }}"{{ ' selected' if i.id == current }}>{{ sign }}{{ i.name }}</option>{% endfor %}
+  </select>
+  <p class="hint" id="{{ name }}-hint">{{ hint }}</p>
+</div>
+{% endmacro %}
+{% block main %}
+<section class="panel">
+  <p class="back"><a href="/servers">My servers</a></p>
+  <h1>{{ guild.name }}</h1>
+  {% if problem %}<p class="message bad" role="alert">{{ problem }}</p>{% elif done %}<p class="message" role="status">{{ done }}</p>{% endif %}
+  <div class="columns">
+    <form class="settings" method="post" action="/servers/{{ guild.id }}">
+      {{ choose("category", "Category of the tickets", "Each deal opens a private channel here. When it is full, the bot makes a second one.", categories, saved.category, "Pick a category") }}
+      {{ choose("staff", "Staff role", "They see every ticket and decide the disputes. Only people you trust with money.", roles, saved.staff, "Nobody") }}
+      {{ choose("logs", "Logs", "Every step of every deal is written in this channel.", channels, saved.logs, "No logs", "#") }}
+      {{ choose("vouches", "Ratings", "The ratings that people give after a deal.", channels, saved.vouches, "Don't show them", "#") }}
+      <fieldset class="field">
+        <legend>Prices without a currency are in</legend>
+        <div class="segments">{% for c in currencies %}<label><input type="radio" name="currency" value="{{ c }}"{{ ' checked' if c == saved.currency }}><span>{{ c }}</span></label>{% endfor %}</div>
+        <p class="hint">Somebody who types 25 means 25 of these. They can still write $25 or 0.5 LTC.</p>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Coins you accept</legend>
+        <div class="chips">{% for c in symbols %}<label><input type="checkbox" name="coins" value="{{ c.symbol }}"{{ ' checked' if c.symbol in accepted }}><span><img src="{{ static('assets/coins/' ~ c.symbol|lower ~ '.png') }}" width="20" height="20" alt="">{{ c.symbol }}</span></label>{% endfor %}</div>
+      </fieldset>
+      <p class="save"><button class="button">Save</button><span class="unsaved" hidden>Not saved yet</span></p>
+    </form>
+    <aside>
+      <h2>{{ "Ready" if ready else "Not ready yet" }}</h2>
+      <ul class="checks">
+        {% for name, ok, hint in checks %}<li class="{{ 'ok' if ok else 'missing' }}"><strong>{{ name }}</strong>{% if not ok %}<span>{{ hint|replace("`", "") }}</span>{% endif %}</li>{% endfor %}
+      </ul>
+      <h2>Panel</h2>
+      <form class="send" method="post" action="/servers/{{ guild.id }}/panel">
+        <label for="channel">The message with the button that starts a deal goes in</label>
+        <select id="channel" name="channel" required><option value="">Pick a channel</option>{% for c in channels %}<option value="{{ c.id }}">#{{ c.name }}</option>{% endfor %}</select>
+        <button class="button quiet"{{ ' disabled' if not ready }}>Send the panel</button>
+      </form>
+      <h2>Deals</h2>
+      <dl><div><dt>Open</dt><dd>{{ activity.open }}</dd></div><div><dt>Waiting for your staff</dt><dd>{{ activity.disputed }}</dd></div><div><dt>Completed</dt><dd>{{ activity.completed }}</dd></div></dl>
+    </aside>
+  </div>
+</section>
+{% endblock %}

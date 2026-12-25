@@ -1,19 +1,11 @@
 {
-    "developer": "scarlxrd1337",
-    "token": "token",
-    "buyer": null,
-    "color": "hex_color",
-    "footer": "Your footer",
-    "blockcypher": "blockcypher api key",
-    "whitelist": [],
-    "scammers": [],
-    "config": {
-        "logs": {
-            "status": "off",
-            "channel": null
-        },
-        "tickets": {
-            "category": null
-        }
-    }
+    "buyer": [],
+    "color": "3DDC97",
+    "footer": "MiddleMan bot by scarlxrd",
+    "mode": "main",
+    "max_deal": 1000,
+    "payment_timeout": 60,
+    "close_after": 24,
+    "transcripts": false,
+    "support": "https://github.com/Celentroft/AutoMm-bot/issues"
 }

@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+.env
+.venv
+data
+deploy
+tests
+tools
+video
+preview
+*.md
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache

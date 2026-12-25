@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AutoMm, the middleman bot for Discord{% endblock %}</title>
+  <meta name="description" content="A middleman for your Discord server. The buyer pays the bot, the seller delivers, and the money moves only when the buyer says the item is there.">
+  <meta name="theme-color" content="#0C1210">
+  <meta property="og:title" content="Trade with strangers. The bot holds the money.">
+  <meta property="og:image" content="{{ url }}/assets/social.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="{{ static('assets/logo.png') }}">
+  <link rel="preload" href="/static/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ static('static/style.css') }}">
+  <script src="{{ static('static/site.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  {{ shapes }}
+  {% if config.mode != "main" %}
+  <p class="notice">{{ "This is a demo. Payments arrive alone and no real coin moves." if config.mode == "demo" else "This is a test version. It uses the Bitcoin testnet, where coins are worth nothing." }}</p>
+  {% endif %}
+  <header class="top">
+    <a class="brand" href="/"><img src="{{ static('assets/logo.png') }}" width="32" height="32" alt="">AutoMm</a>
+    <nav aria-label="Main">
+      <a class="wide" href="/#try">Play a deal</a>
+      <a class="wide" href="/#how">How it works</a>
+      <a class="wide" href="/#fees">Fees</a>
+      <a class="wide" href="/#trust">Before you trust it</a>
+      {% if me %}
+      <a href="/servers"{{ ' aria-current="page"'|safe if path.startswith('/servers') }}>My servers</a>
+      <form method="post" action="/logout"><button class="link">Log out</button></form>
+      {% else %}
+      <a href="/login">Log in</a>
+      <a class="button small" href="/invite">Add to Discord</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="bottom">
+    <p>AutoMm is open source, under the MIT license.</p>
+    <nav aria-label="More">
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="{{ config.support }}">Support</a>
+      <a href="https://github.com/Celentroft/AutoMm-bot">GitHub</a>
+    </nav>
+  </footer>
+</body>
+</html>

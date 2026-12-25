@@ -1,0 +1,34 @@
+/* A card of the bot, like Discord draws it. For the website and for tools/preview.py */
+.discord { background: #1a1a1e; color: #dfe0e2; font: 400 16px/1.375 "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-serif; letter-spacing: 0 }
+.card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 16px 16px 20px; background: #242429; border: 1px solid #333338; border-radius: 8px; overflow: hidden }
+.card .bar { position: absolute; inset: 0 auto 0 0; width: 4px; height: 100% }
+.card .banner { width: 100%; height: auto; border-radius: 8px; display: block }
+.card hr { width: 100%; border: 0; border-top: 1px solid #38383e; margin: 4px 0 }
+.discord b { font-weight: 700 }
+.title { font-size: 18px; font-weight: 700; margin: 4px 0 }
+.huge { font-size: 24px; font-weight: 700; line-height: 1.3; margin: 6px 0 }
+.sub { font-size: 13px; color: #a5a6ac }
+.discord blockquote { border-left: 4px solid #4e4f58; border-radius: 4px; padding-left: 12px; margin: 0 }
+.discord code, .discord pre { background: #18181c; border: 1px solid #333338; border-radius: 4px; font: 85% Consolas, ui-monospace, monospace; overflow-wrap: anywhere }
+.discord code { padding: 0 4px }
+.discord pre { padding: 8px; font-size: 14px; line-height: 1.3; white-space: pre-wrap; margin: 6px 0 0 }
+.at { background: #5865f240; color: #c9cdfb; border-radius: 3px; padding: 0 2px; font-weight: 500 }
+.url { color: #7bb0f5 }
+.e { display: inline-block; width: 22px; height: 22px; vertical-align: -5px }
+.row { display: flex; gap: 8px; flex-wrap: wrap }
+.b { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 14px; border: 0; border-radius: 8px; color: #fff; font: 500 14px/22px "gg sans", "Noto Sans", "Segoe UI", system-ui, sans-serif }
+.b .e { width: 18px; height: 18px }
+.b1 { background: #5865f2 }
+.b2 { background: #3a3a41 }
+.b3 { background: #00863a }
+.b4 { background: #d22d39 }
+.b:disabled { opacity: .5 }
+.s { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 34px 8px 12px; background: #1c1c20; border: 1px solid #38383e; border-radius: 8px }
+.s::after { content: ""; position: absolute; right: 14px; top: calc(50% - 6px); width: 7px; height: 7px; border: solid #a5a6ac; border-width: 0 2px 2px 0; transform: rotate(45deg) }
+.s b { white-space: nowrap }
+.s small { color: #a5a6ac; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.s.unset { color: #a5a6ac }
+.s.many { flex-wrap: wrap }
+.s select { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer }
+.s option { color: #dfe0e2; background: #1c1c20 }
+.chip { background: #333338; border-radius: 4px; padding: 0 6px }

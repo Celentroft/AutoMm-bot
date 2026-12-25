@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Privacy, AutoMm{% endblock %}
+{% block main %}
+<article class="text">
+  <h1>Privacy</h1>
+  <p class="lead">What the bot and this site know about you, and what for.</p>
+  <h2>When you make a deal</h2>
+  <p>The bot saves the Discord ids of the two people, what you wrote about the deal, the price, the address that received the payment, the address that was paid, the transaction and the ratings. It needs them to finish the deal, to settle a dispute, and to show how many deals somebody made on a server.</p>
+  <h2>When you log in on this site</h2>
+  <p>The site saves your Discord id, your name, your picture and the list of the servers you manage, during {{ days }} days or until you log out. It asks Discord nothing else, and can't write or read anything with your account. The only cookies are the ones of your login.</p>
+  <h2>Your messages</h2>
+  <p>{% if config.transcripts %}When a ticket closes, a copy of its messages and files goes to the logs channel of the Discord server where the deal was made. The staff of that server can read it.{% else %}The bot doesn't save them.{% endif %}</p>
+  <h2>Who else sees it</h2>
+  <p>Discord, where everything happens. The logs channel of your server. Apirone OÜ, in Estonia, gets the addresses and the amounts, not your name. A blockchain is public and forever: anybody can read the addresses and the amounts there.</p>
+  <p>Nothing is sold, there are no ads and nobody measures what you do on this site.</p>
+  <h2>How long, and how to erase it</h2>
+  <p>Deals are kept, because the reputation of people depends on them. You can ask to see what is saved about you, to correct it or to erase it, <a href="{{ config.support }}">here</a>. A deal that is still open has to finish first.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,5 @@
+# Caddy gets the certificate alone, and renews it
+{$SITE_URL} {
+	encode zstd gzip
+	reverse_proxy bot:8080
+}

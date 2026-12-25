@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Terms, AutoMm{% endblock %}
+{% block main %}
+<article class="text">
+  <h1>Terms</h1>
+  <p class="lead">What you accept when you add the bot to a server or make a deal with it.</p>
+  <h2>What the bot does</h2>
+  <p>It keeps the crypto of one person until the other one delivers what they agreed on, then pays the person that the deal designates. It is not a party of the deal. It doesn't check the item, and doesn't know who is telling the truth.</p>
+  <h2>Who decides in a dispute</h2>
+  <p>The staff of the Discord server where the deal was opened. They pick which of the two people gets the money. The person who runs the bot doesn't choose them and doesn't review their decisions. Don't trade on a server whose staff you don't trust.</p>
+  <h2>Who keeps the money</h2>
+  <p>The addresses belong to an account at Apirone OÜ, a payment company in Estonia. The person who runs the bot has the key of that account.</p>
+  <h2>Fees</h2>
+  <p>The bot takes nothing. Apirone takes 1% of a payout, and nothing under a small amount. The network of the coin takes its fee. Both come out of the money of the deal, and the exact amount is shown before a payout.</p>
+  <h2>What can go wrong</h2>
+  <ul>
+    <li>A payment on a blockchain can't be undone. Money sent to a wrong address, on a wrong network or with a wrong coin can be lost.</li>
+    <li>The price of a coin can change while a deal is open. The amount in coins stays the same.</li>
+    <li>The companies that make USDT and USDC can freeze them.</li>
+    <li>Discord, Apirone or the bot can stop working for some time.</li>
+  </ul>
+  <p>The bot comes without any guarantee. {% if config.max_deal %}It refuses deals above ${{ config.max_deal|int }}.{% endif %} Don't put more money in a deal than you can lose.</p>
+  <h2>What is forbidden</h2>
+  <p>Anything illegal where you live or where the other person lives, stolen accounts or goods, scams, and moving money to hide where it comes from. You must be an adult. The bot can leave a server that is used for this.</p>
+  <h2>Contact</h2>
+  <p>Questions and problems go <a href="{{ config.support }}">here</a>. Never send a password, a token or a private key.</p>
+</article>
+{% endblock %}

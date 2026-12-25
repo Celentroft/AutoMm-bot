@@ -1,0 +1,4 @@
+# These files run on Linux, also when the folder comes from Windows
+*.sh text eol=lf
+Dockerfile text eol=lf
+deploy/* text eol=lf

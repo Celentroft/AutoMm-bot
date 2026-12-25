@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block head %}
+  <link rel="stylesheet" href="{{ static('static/card.css') }}">
+  <script src="{{ static('static/play.js') }}" type="module"></script>
+{% endblock %}
+{% macro person(x, name) %}
+<g transform="translate({{ x }} 120)"><use href="#{{ name }}-off"/><use class="lit {{ name }}" href="#{{ name }}"/></g>
+{% endmacro %}
+{% block main %}
+<section class="hero">
+  <h1><span>Trade with strangers.</span> <span>The bot holds the money.</span></h1>
+  <div class="pitch">
+    <p>A middleman for your Discord server. The buyer pays the bot, the seller delivers, and the money moves only when the buyer says the item is there.</p>
+    <p class="actions"><a class="button" href="/invite">Add to Discord</a><a class="button quiet" href="#try">Play a deal</a></p>
+  </div>
+  <svg class="belt" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Coins going from one person to the other through a vault">
+    <defs><clipPath id="lane"><rect x="60" y="60" width="1080" height="120"/></clipPath></defs>
+    <g clip-path="url(#lane)">
+      <g class="coins">
+        {% set all = ["btc", "ltc", "eth", "sol", "usdt", "usdc", "bnb", "trx", "gram", "doge", "bch"] %}
+        {% for turn in range(2) %}{% for name in all %}
+        {% set x = 108 + (turn * 11 + loop.index0) * 96 - 1056 %}
+        <use href="#coin-{{ name }}" transform="translate({{ x }} 120) scale(.42)"/><rect class="link" x="{{ x + 42 }}" y="114" width="12" height="12"/>
+        {% endfor %}{% endfor %}
+      </g>
+    </g>
+    <g transform="translate(60 120)"><use href="#sender"/></g>
+    <g transform="translate(1140 120)"><use href="#receiver"/></g>
+    <g transform="translate(600 120)"><use href="#block-closed"/><use href="#ring"/><g class="dial locked"><use href="#dial"/></g><use href="#coin-btc" transform="scale(.42)"/></g>
+  </svg>
+</section>
+
+{% include "play.html" %}
+
+<section class="how" id="how">
+  <div class="stage" data-step="2">
+    <svg viewBox="0 0 760 240" aria-hidden="true">
+      <path class="rail" d="M122 120H276M484 120H638"/>
+      <path class="rail in" d="M122 120H276" pathLength="1"/><path class="rail out" d="M484 120H638" pathLength="1"/>
+      {{ person(80, "sender") }}{{ person(680, "receiver") }}
+      <g transform="translate(380 120)">
+        <use class="wall closed" href="#block-closed"/><use class="wall left" href="#block-open-left"/><use class="wall right" href="#block-open-right"/>
+        <use class="ring" href="#ring"/><g class="dial"><use href="#dial"/></g>
+      </g>
+      <g class="token"><use href="#coin"/></g>
+    </svg>
+  </div>
+  <div class="steps">
+    <h2>One deal, from the ticket to the payout</h2>
+    <ol>
+      <li data-step="0"><h3>You open a ticket</h3><p>A private channel for the two of you. You write what is traded and the price, then you both check who pays, who delivers and with which coin.</p></li>
+      <li data-step="1"><h3>The sender pays</h3><p>Each deal gets its own address and QR code. The bot checks the amount and waits until the network confirms it.</p></li>
+      <li data-step="2"><h3>The receiver delivers</h3><p>The money is locked. The receiver sees that it is there, and only then hands over the item.</p></li>
+      <li data-step="3"><h3>The sender confirms</h3><p>The receiver types their own address and gets paid. If something is wrong, one click opens a dispute: the staff of your server decides which of the two gets the money.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fees" id="fees" aria-labelledby="fees-title">
+  <div class="intro">
+    <h2 id="fees-title">The bot takes nothing</h2>
+    <p>Two others do, when the money leaves: Apirone, the company that keeps the addresses, takes 1%, and nothing on small payouts. The network takes its own fee, and it depends on the coin.</p>
+    <form class="price"><label for="price">Price of the deal</label><output for="price">$50</output>
+      <input id="price" type="range" min="5" max="{{ [config.max_deal|int, 1000]|min or 1000 }}" step="5" value="50"></form>
+  </div>
+  <div class="table" tabindex="0" role="region" aria-label="Fees of each coin">
+    <table>
+      <thead><tr><th scope="col">Coin</th><th scope="col">Network</th><th scope="col" class="time">Confirmed in</th><th scope="col" class="n">Network fee</th><th scope="col" class="n">Receiver gets about</th></tr></thead>
+      <tbody>
+        {% for c in coins %}
+        <tr data-cost="{{ c.cost }}">
+          <th scope="row"><img src="{{ static('assets/coins/' ~ c.symbol|lower ~ '.png') }}" width="24" height="24" alt="">{{ c.symbol }}</th>
+          <td>{{ c.network.name }}</td><td class="time">{{ c.network.wait }}</td><td class="n"><span>about </span>${{ "%.2f"|format(c.cost) }}</td>
+          <td class="n gets">{{ "$%.2f"|format(50 * 0.99 - c.cost) if c.cost * 3 <= 50 else "too small" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="start" aria-labelledby="start">
+  <div>
+    <h2 id="start">On your server in three steps</h2>
+    <ol class="plain">
+      <li><h3>Add the bot</h3><p>Discord asks which server. You need the right to manage it.</p></li>
+      <li><h3>Choose the settings</h3><p>Where the tickets go, who is in the staff, which coins you accept. On this site, or on Discord with <code>/setup</code>.</p></li>
+      <li><h3>Send the panel</h3><p>One message with a button, in the channel you want. Your members click on it to start a deal.</p></li>
+    </ol>
+    <p class="actions"><a class="button" href="/invite">Add to Discord</a></p>
+  </div>
+  <img src="{{ static('assets/preview/setup.png') }}" width="1280" height="1259" loading="lazy" alt="The same settings on Discord, with /setup: category, staff role, logs, coins and currency">
+</section>
+
+<section class="trust" id="trust" aria-labelledby="trust-title">
+  <h2 id="trust-title">Before you trust it</h2>
+  <div class="two">
+    <div>
+      <h3>What the bot takes care of</h3>
+      <ul>
+        <li>Each deal has its own address. Money of one deal can't pay another one.</li>
+        <li>Nobody can pay themselves. The sender can only pay the receiver, the receiver can only refund the sender.</li>
+        <li>In a dispute, the staff picks one of the two people. They can't send the money anywhere else.</li>
+        <li>Somebody pays after the end of a deal? The bot sees it during 7 days and opens a refund ticket.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What you still have to trust</h3>
+      <ul>
+        <li>Apirone, a company in Estonia, keeps the addresses. It works like an exchange, not like your own wallet.</li>
+        <li>The person who runs this bot has the key of that account.</li>
+        <li>The staff of the server where you trade. Read who they are before you pay.</li>
+        <li>A blockchain payment is final. Money sent to a wrong address is lost.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="faq" aria-labelledby="faq">
+  <h2 id="faq">Questions</h2>
+  <div>
+    <details><summary>Is there a limit?</summary><p>{{ "$%d per deal"|format(config.max_deal) if config.max_deal else "No limit per deal" }}, and three open deals per person on each server.</p></details>
+    <details><summary>What happens if nobody pays?</summary><p>The deal is cancelled after {{ config.payment_timeout }} minutes. Nothing was paid, so there is nothing to give back.</p></details>
+    <details><summary>What if somebody deletes the ticket, or removes the bot?</summary><p>The money stays at its address. A deleted ticket opens again. If the bot was removed from the server, the deal goes on when the bot is added again.</p></details>
+    <details><summary>Does the bot read our messages?</summary><p>{% if config.transcripts %}Only in the tickets: when one closes, a copy of its messages goes to the logs channel of your server.{% else %}No. It works with buttons and forms, and Discord doesn't give it the text of your messages.{% endif %}</p></details>
+    <details><summary>Can I run my own?</summary><p>Yes. The code is on <a href="https://github.com/Celentroft/AutoMm-bot">GitHub</a>, with a guide to put it on a server. Then you hold the key.</p></details>
+  </div>
+</section>
+{% endblock %}
